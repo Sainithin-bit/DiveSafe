@@ -20,6 +20,11 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Evaluate DriveSafe predictions")
     parser.add_argument("--predictions", required=True, help="JSON list of prediction records")
     parser.add_argument("--ground-truth", required=True, help="JSON list of ground-truth records")
+    parser.add_argument(
+        "--skip-spice",
+        action="store_true",
+        help="Skip SPICE (slow; downloads Stanford CoreNLP on first run)",
+    )
     return parser.parse_args()
 
 
@@ -50,7 +55,7 @@ def main() -> None:
             y_pred.append(pred["prediction"]["safety_suggestion"])
 
     report = {
-        "caption_metrics": evaluate_captions(caption_pairs),
+        "caption_metrics": evaluate_captions(caption_pairs, include_spice=not args.skip_spice),
         "grounding_metrics": evaluate_grounding(grounding_pairs),
         "safety_metrics": evaluate_safety_suggestions(y_true, y_pred),
         "num_samples": len(caption_pairs),

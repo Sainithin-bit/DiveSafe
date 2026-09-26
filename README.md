@@ -188,7 +188,7 @@ python evaluation/run_eval.py \
 
 Metrics:
 
-- Caption: BLEU-1, ROUGE-L (extend with pycocoevalcap for full Table II metrics)
+- Caption: BLEU-1, ROUGE-L, CIDEr, METEOR, SPICE (the last three via pycocoevalcap; need Java. SPICE downloads Stanford CoreNLP on first run, pass `--skip-spice` to skip it)
 - Grounding: Mean IoU, Acc@0.5
 - Safety: accuracy, weighted F1 (8 classes, excluding NA)
 
